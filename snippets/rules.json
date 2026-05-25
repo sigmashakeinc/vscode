@@ -1,0 +1,74 @@
+{
+  "Block Rule": {
+    "prefix": "rule-deny",
+    "body": [
+      "rule ${1:rule-name} {",
+      "  enabled true",
+      "  priority ${2:75}",
+      "  severity ${3|error,warning,info|}",
+      "  DENY ${4|execution,read,write,search,agent,network,any|}",
+      "  IF ${5|tool,command,path,content,url|} ${6|EQUALS,CONTAINS,STARTS_WITH,ENDS_WITH,GLOB,MATCHES|} \"${7:value}\"",
+      "  MESSAGE \"${8:Blocked: explain why this is not allowed.}\"",
+      "}"
+    ],
+    "description": "Create a new DENY rule"
+  },
+  "Allow Rule": {
+    "prefix": "rule-allow",
+    "body": [
+      "rule ${1:rule-name} {",
+      "  enabled true",
+      "  priority ${2:90}",
+      "  severity info",
+      "  ALLOW ${3|execution,read,write,search,agent,network,any|}",
+      "  IF ${4|tool,command,path,content,url|} ${5|EQUALS,CONTAINS,STARTS_WITH,ENDS_WITH,GLOB,MATCHES|} \"${6:value}\"",
+      "  MESSAGE \"${7:Allowed: explain why this is safe.}\"",
+      "}"
+    ],
+    "description": "Create a new ALLOW rule"
+  },
+  "Log Rule": {
+    "prefix": "rule-log",
+    "body": [
+      "rule ${1:rule-name} {",
+      "  enabled true",
+      "  priority ${2:50}",
+      "  severity ${3|info,warning|}",
+      "  LOG ${4|execution,read,write,search,agent,network,any|}",
+      "  IF ${5|tool,command,path,content,url|} ${6|EQUALS,CONTAINS,STARTS_WITH,ENDS_WITH,GLOB,MATCHES|} \"${7:value}\"",
+      "  MESSAGE \"${8:Logged: explain what was observed.}\"",
+      "}"
+    ],
+    "description": "Create a new LOG rule"
+  },
+  "Ask Rule": {
+    "prefix": "rule-ask",
+    "body": [
+      "rule ${1:rule-name} {",
+      "  enabled true",
+      "  priority ${2:80}",
+      "  severity ${3|warning,error|}",
+      "  ASK ${4|execution,read,write,search,agent,network,any|}",
+      "  IF ${5|tool,command,path,content,url|} ${6|EQUALS,CONTAINS,STARTS_WITH,ENDS_WITH,GLOB,MATCHES|} \"${7:value}\"",
+      "  MESSAGE \"${8:Needs approval: explain what the AI is trying to do.}\"",
+      "  PROMPT \"${9:Should this action be allowed? Describe the context.}\"",
+      "}"
+    ],
+    "description": "Create a new ASK rule (requires human approval)"
+  },
+  "Force Rule": {
+    "prefix": "rule-force",
+    "body": [
+      "rule ${1:rule-name} {",
+      "  enabled true",
+      "  priority ${2:95}",
+      "  severity ${3|warning,error|}",
+      "  FORCE ${4|execution,read,write,search,agent,network,any|}",
+      "  IF ${5|tool,command,path,content,url|} ${6|EQUALS,CONTAINS,STARTS_WITH,ENDS_WITH,GLOB,MATCHES|} \"${7:value}\"",
+      "  SUBSTITUTE \"${8:alternative command or tool to use instead}\"",
+      "  MESSAGE \"${9:Redirected: explain the safer alternative.}\"",
+      "}"
+    ],
+    "description": "Create a new FORCE rule (substitutes a safer alternative)"
+  }
+}

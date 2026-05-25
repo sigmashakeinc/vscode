@@ -1,0 +1,89 @@
+{
+  "name": "SSG Rules",
+  "scopeName": "source.rules",
+  "fileTypes": ["rules"],
+  "patterns": [{ "include": "#comment" }, { "include": "#rule-block" }],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.rules",
+      "match": "#.*$"
+    },
+    "rule-block": {
+      "name": "meta.rule.rules",
+      "begin": "\\b(rule)\\s+([a-zA-Z][a-zA-Z0-9_\\-]*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": { "name": "keyword.other.rule.rules" },
+        "2": { "name": "entity.name.function.rules" },
+        "3": { "name": "punctuation.section.block.begin.rules" }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.block.end.rules" }
+      },
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#property" },
+        { "include": "#decision-line" },
+        { "include": "#condition-line" },
+        { "include": "#message-line" },
+        { "include": "#string" },
+        { "include": "#boolean" },
+        { "include": "#number" }
+      ]
+    },
+    "property": {
+      "match": "^\\s*(enabled|priority|severity)\\s+",
+      "captures": {
+        "1": { "name": "support.type.property-name.rules" }
+      }
+    },
+    "decision-line": {
+      "match": "^\\s*(LOG|ALLOW|DENY|ASK|FORCE|SHADOW)\\s+(any|execution|read|write|search|agent|network)",
+      "captures": {
+        "1": { "name": "keyword.other.decision.rules" },
+        "2": { "name": "keyword.other.target.rules" }
+      }
+    },
+    "condition-line": {
+      "patterns": [
+        {
+          "match": "\\b(IF|AND|OR|NOT)\\b",
+          "name": "keyword.control.rules"
+        },
+        {
+          "match": "\\b(EQUALS|CONTAINS|STARTS_WITH|ENDS_WITH|GLOB|MATCHES|NOT_EQUALS|NOT_CONTAINS)\\b",
+          "name": "keyword.operator.rules"
+        },
+        {
+          "match": "\\b(tool|command|path|content|url|method|input|args|cwd)\\b",
+          "name": "variable.other.rules"
+        }
+      ]
+    },
+    "message-line": {
+      "match": "^\\s*(MESSAGE|PROMPT|SUBSTITUTE)\\b",
+      "captures": {
+        "1": { "name": "storage.type.property.rules" }
+      }
+    },
+    "string": {
+      "name": "string.quoted.double.rules",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.rules",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "boolean": {
+      "match": "\\b(true|false)\\b",
+      "name": "constant.language.rules"
+    },
+    "number": {
+      "match": "\\b([0-9]+)\\b",
+      "name": "constant.numeric.rules"
+    }
+  }
+}

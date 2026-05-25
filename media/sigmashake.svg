@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="SigmaShake">
+  <title>SigmaShake</title>
+  <!--
+    VS Code masks activity-bar icons with currentColor (white when active, muted
+    gray when inactive). Any explicit gradient/filter/RGB fill renders as the
+    blank background. So this icon is a single-color stroked + filled glyph
+    using currentColor on every paint operation.
+
+    The mark is the Σ (sigma) — drawn as a Z-style polyline framed by top and
+    bottom bars — plus a small dot to evoke a sealed/auditing chip. The size
+    and stroke weight match VS Code's built-in codicon set (24×24 viewBox,
+    ~2px stroke).
+  -->
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="6 4 18 4 11 12 18 20 6 20"/>
+  </g>
+  <circle cx="20" cy="12" r="1.4" fill="currentColor"/>
+</svg>

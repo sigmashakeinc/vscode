@@ -1,0 +1,572 @@
+{
+  "name": "sigmashake-ssg",
+  "displayName": "SigmaShake SSG — AI Governance",
+  "description": "AI governance, guardrails, and audit for Claude Code, Cursor, Copilot, Gemini, and any MCP-compatible assistant. Approve or deny tool calls in real time. .rules language support included.",
+  "version": "0.1.15",
+  "publisher": "sigmashake",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://sigmashake.com/vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sigmashakeinc/vscode.git"
+  },
+  "bugs": {
+    "url": "https://sigmashake.com/support",
+    "email": "support@sigmashake.com"
+  },
+  "sponsor": {
+    "url": "https://sigmashake.com"
+  },
+  "pricing": "Free",
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
+  "qna": "https://sigmashake.com/support",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Linters",
+    "Programming Languages",
+    "Snippets",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "sigmashake",
+    "ssg",
+    "governance",
+    "ai-safety",
+    "ai-governance",
+    "ai-security",
+    "rules",
+    "claude",
+    "claude-code",
+    "cursor",
+    "gemini",
+    "copilot",
+    "github-copilot",
+    "mcp",
+    "ai-guardrails",
+    "tool-policy",
+    "pretooluse",
+    "audit",
+    "approvals",
+    "compliance",
+    "soc2",
+    "iso27001"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "bin": {
+    "sigmashake-vscode": "tools/vscode-cli.ts"
+  },
+  "icon": "media/sigmashake.png",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ssg-sidebar",
+          "title": "SigmaShake SSG",
+          "icon": "media/sigmashake.svg"
+        }
+      ]
+    },
+    "views": {
+      "ssg-sidebar": [
+        {
+          "id": "ssg.workspace",
+          "name": "Workspace",
+          "icon": "$(window)",
+          "contextualTitle": "SigmaShake Workspace"
+        },
+        {
+          "id": "ssg.sessions",
+          "name": "Sessions",
+          "icon": "$(broadcast)",
+          "contextualTitle": "SigmaShake Sessions"
+        },
+        {
+          "id": "ssg.pending",
+          "name": "Pending Approvals",
+          "icon": "$(bell)",
+          "contextualTitle": "SigmaShake Pending"
+        },
+        {
+          "id": "ssg.rules",
+          "name": "Rules",
+          "icon": "$(shield)",
+          "contextualTitle": "SigmaShake Rules"
+        },
+        {
+          "id": "ssg.audit",
+          "name": "Audit Log",
+          "icon": "$(list-ordered)",
+          "contextualTitle": "SigmaShake Audit"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ssg.openDashboard",
+        "title": "Open Dashboard",
+        "category": "SSG",
+        "icon": "$(browser)"
+      },
+      {
+        "command": "ssg.openDashboardBrowser",
+        "title": "Open Dashboard in Browser",
+        "category": "SSG",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "ssg.openWorkspace",
+        "title": "Open Workspace",
+        "category": "SSG",
+        "icon": "$(window)"
+      },
+      {
+        "command": "ssg.openRulesPanel",
+        "title": "Open Rules Panel",
+        "category": "SSG",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "ssg.openAuditPanel",
+        "title": "Open Audit Panel",
+        "category": "SSG",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "ssg.openApprovalsPanel",
+        "title": "Open Approvals Panel",
+        "category": "SSG",
+        "icon": "$(bell-dot)"
+      },
+      {
+        "command": "ssg.refreshWorkspace",
+        "title": "Refresh Workspace",
+        "category": "SSG",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ssg.openSessions",
+        "title": "Open Sessions",
+        "category": "SSG",
+        "icon": "$(broadcast)"
+      },
+      {
+        "command": "ssg.openSessionInspector",
+        "title": "Open Session Inspector…",
+        "category": "SSG",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "ssg.refreshSessions",
+        "title": "Refresh Sessions",
+        "category": "SSG",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ssg.runScript",
+        "title": "Run Script",
+        "category": "SSG",
+        "icon": "$(play)"
+      },
+      {
+        "command": "ssg.openProjectFolder",
+        "title": "Open Project Folder…",
+        "category": "SSG",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "ssg.refreshRules",
+        "title": "Refresh Rules",
+        "category": "SSG",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ssg.refreshPending",
+        "title": "Refresh Pending",
+        "category": "SSG",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ssg.refreshAudit",
+        "title": "Refresh Audit",
+        "category": "SSG",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ssg.toggleRule",
+        "title": "Toggle Rule",
+        "category": "SSG",
+        "icon": "$(symbol-boolean)"
+      },
+      {
+        "command": "ssg.approveDecision",
+        "title": "Allow",
+        "category": "SSG",
+        "icon": "$(check)"
+      },
+      {
+        "command": "ssg.denyDecision",
+        "title": "Deny",
+        "category": "SSG",
+        "icon": "$(x)"
+      },
+      {
+        "command": "ssg.alwaysAllow",
+        "title": "Always Allow (save rule)",
+        "category": "SSG",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "ssg.alwaysDeny",
+        "title": "Always Deny (save rule)",
+        "category": "SSG",
+        "icon": "$(error)"
+      },
+      {
+        "command": "ssg.newRule",
+        "title": "New Rule…",
+        "category": "SSG",
+        "icon": "$(add)"
+      },
+      {
+        "command": "ssg.startDaemon",
+        "title": "Start Daemon",
+        "category": "SSG",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "ssg.setToken",
+        "title": "Set Auth Token…",
+        "category": "SSG",
+        "icon": "$(key)"
+      },
+      {
+        "command": "ssg.clearStoredToken",
+        "title": "Clear Stored Token (use local daemon)",
+        "category": "SSG",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "ssg.showAuthDiagnostics",
+        "title": "Show Auth Diagnostics",
+        "category": "SSG",
+        "icon": "$(info)"
+      },
+      {
+        "command": "ssg.showStatus",
+        "title": "Show Daemon Status",
+        "category": "SSG",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "ssg.reportBug",
+        "title": "Report a Bug…",
+        "category": "SSG",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "ssg.sendFeedback",
+        "title": "Send Feedback…",
+        "category": "SSG",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "ssg.openDocs",
+        "title": "Open Documentation",
+        "category": "SSG",
+        "icon": "$(book)"
+      },
+      {
+        "command": "ssg.openSupport",
+        "title": "Open Support Portal",
+        "category": "SSG",
+        "icon": "$(lifebuoy)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ssg.openRulesPanel",
+          "when": "view == ssg.rules",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ssg.refreshRules",
+          "when": "view == ssg.rules",
+          "group": "navigation@2"
+        },
+        {
+          "command": "ssg.newRule",
+          "when": "view == ssg.rules",
+          "group": "navigation@3"
+        },
+        {
+          "command": "ssg.openApprovalsPanel",
+          "when": "view == ssg.pending",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ssg.refreshPending",
+          "when": "view == ssg.pending",
+          "group": "navigation@2"
+        },
+        {
+          "command": "ssg.openAuditPanel",
+          "when": "view == ssg.audit",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ssg.refreshAudit",
+          "when": "view == ssg.audit",
+          "group": "navigation@2"
+        },
+        {
+          "command": "ssg.openWorkspace",
+          "when": "view == ssg.workspace",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ssg.refreshWorkspace",
+          "when": "view == ssg.workspace",
+          "group": "navigation@2"
+        },
+        {
+          "command": "ssg.openSessions",
+          "when": "view == ssg.sessions",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ssg.refreshSessions",
+          "when": "view == ssg.sessions",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "ssg.toggleRule",
+          "when": "view == ssg.rules && viewItem == rule",
+          "group": "inline"
+        },
+        {
+          "command": "ssg.approveDecision",
+          "when": "view == ssg.pending && viewItem == pending",
+          "group": "inline@1"
+        },
+        {
+          "command": "ssg.denyDecision",
+          "when": "view == ssg.pending && viewItem == pending",
+          "group": "inline@2"
+        },
+        {
+          "command": "ssg.alwaysAllow",
+          "when": "view == ssg.pending && viewItem == pending",
+          "group": "1_autopilot@1"
+        },
+        {
+          "command": "ssg.alwaysDeny",
+          "when": "view == ssg.pending && viewItem == pending",
+          "group": "1_autopilot@2"
+        },
+        {
+          "command": "ssg.openProjectFolder",
+          "when": "view == ssg.workspace && viewItem == workspaceProject",
+          "group": "inline@1"
+        },
+        {
+          "command": "ssg.runScript",
+          "when": "view == ssg.workspace && viewItem == workspaceScript",
+          "group": "inline@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ssg.openDashboard"
+        },
+        {
+          "command": "ssg.openDashboardBrowser"
+        },
+        {
+          "command": "ssg.openWorkspace"
+        },
+        {
+          "command": "ssg.openRulesPanel"
+        },
+        {
+          "command": "ssg.openAuditPanel"
+        },
+        {
+          "command": "ssg.openApprovalsPanel"
+        },
+        {
+          "command": "ssg.refreshWorkspace"
+        },
+        {
+          "command": "ssg.openSessions"
+        },
+        {
+          "command": "ssg.openSessionInspector"
+        },
+        {
+          "command": "ssg.refreshSessions"
+        },
+        {
+          "command": "ssg.runScript",
+          "when": "false"
+        },
+        {
+          "command": "ssg.openProjectFolder",
+          "when": "false"
+        },
+        {
+          "command": "ssg.newRule"
+        },
+        {
+          "command": "ssg.startDaemon"
+        },
+        {
+          "command": "ssg.setToken"
+        },
+        {
+          "command": "ssg.clearStoredToken"
+        },
+        {
+          "command": "ssg.showAuthDiagnostics"
+        },
+        {
+          "command": "ssg.showStatus"
+        },
+        {
+          "command": "ssg.reportBug"
+        },
+        {
+          "command": "ssg.sendFeedback"
+        },
+        {
+          "command": "ssg.openDocs"
+        },
+        {
+          "command": "ssg.openSupport"
+        },
+        {
+          "command": "ssg.refreshRules"
+        },
+        {
+          "command": "ssg.refreshPending"
+        },
+        {
+          "command": "ssg.refreshAudit"
+        },
+        {
+          "command": "ssg.toggleRule",
+          "when": "false"
+        },
+        {
+          "command": "ssg.approveDecision",
+          "when": "false"
+        },
+        {
+          "command": "ssg.denyDecision",
+          "when": "false"
+        },
+        {
+          "command": "ssg.alwaysAllow",
+          "when": "false"
+        },
+        {
+          "command": "ssg.alwaysDeny",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SigmaShake SSG",
+      "properties": {
+        "ssg.daemonPort": {
+          "type": "number",
+          "default": 5599,
+          "description": "Port the SSG dashboard/API server is listening on (ssg serve)."
+        },
+        "ssg.daemonHost": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Host the SSG daemon is bound to."
+        },
+        "ssg.pollInterval": {
+          "type": "number",
+          "default": 5000,
+          "description": "Polling interval in ms for rules, pending, and audit refresh."
+        },
+        "ssg.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically attempt to start the SSG daemon if not running."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "rules",
+        "aliases": [
+          "SSG Rules",
+          "rules"
+        ],
+        "extensions": [
+          ".rules"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rules",
+        "scopeName": "source.rules",
+        "path": "./syntaxes/rules.tmGrammar.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "rules",
+        "path": "./snippets/rules.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -watch -p tsconfig.json",
+    "test": "bun test test/",
+    "test:live": "SSG_REQUIRE_LIVE=1 bun test test/live-daemon.test.ts",
+    "vscode:prepublish": "npm run compile && npm run test",
+    "package": "vsce package --no-dependencies",
+    "publish:marketplace": "vsce publish --no-dependencies",
+    "publish:ovsx": "ovsx publish --no-dependencies",
+    "publish:all": "npm run compile && npm run test && npm run publish:marketplace && npm run publish:ovsx",
+    "lint": "biome check .",
+    "fix": "biome check --write .",
+    "test:integration": "bun test test/integration",
+    "test:e2e": "bun test test/e2e",
+    "test:api": "bun test test/api",
+    "test:configuration": "bun test test/configuration",
+    "test:sast": "bun test test/sast",
+    "test:audit": "bun test test/dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "ovsx": "^0.9.5",
+    "typescript": "^5.3.0"
+  }
+}
